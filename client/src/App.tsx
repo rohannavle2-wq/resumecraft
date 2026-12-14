@@ -2,6 +2,7 @@ import { Suspense, lazy, useEffect, type ReactNode } from 'react';
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
+import { ChatbotWidget } from './components/ChatbotWidget';
 import { useAuth } from './lib/auth';
 import { Spinner } from './components/ui';
 
@@ -121,6 +122,7 @@ export function App() {
                 </Page>
               </main>
               <Footer />
+              <ChatbotWidget />
             </div>
           }
         />
