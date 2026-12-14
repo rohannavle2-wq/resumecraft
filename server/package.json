@@ -9,7 +9,9 @@
     "typecheck": "tsc --noEmit",
     "db:push": "prisma db push",
     "db:seed": "tsx src/seed.ts",
-    "test": "vitest run"
+    "test": "vitest run",
+    "db:use:postgres": "cp prisma/schema.postgres.prisma prisma/schema.prisma && prisma generate && prisma db push",
+    "db:use:sqlite": "cp prisma/schema.sqlite.prisma prisma/schema.prisma && prisma generate && prisma db push"
   },
   "dependencies": {
     "@prisma/client": "^6.19.3",

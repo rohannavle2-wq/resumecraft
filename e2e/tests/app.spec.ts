@@ -73,7 +73,7 @@ test.describe('core journey', () => {
 
     await page.goto('/login');
     await page.getByLabel('Email').fill(email);
-    await page.getByLabel('Password', { exact: false }).fill(PASSWORD);
+    await page.locator('#password').fill(PASSWORD);
     await page.getByRole('button', { name: 'Sign in' }).click();
     await page.waitForURL(/\/dashboard/);
     await page.getByRole('link', { name: /Edit resume|Edit$/ }).first().click();
@@ -117,8 +117,8 @@ test.describe('core journey', () => {
     await expect(link).toBeVisible();
     const href = await link.getAttribute('href');
     await page.goto(href!);
-    await page.getByLabel('New password', { exact: true }).fill('BrandNewPass1');
-    await page.getByLabel('Confirm password').fill('BrandNewPass1');
+    await page.locator('#password').fill('BrandNewPass1');
+    await page.locator('#confirm').fill('BrandNewPass1');
     await page.getByRole('button', { name: 'Set new password' }).click();
     await page.waitForURL(/\/dashboard/);
   });

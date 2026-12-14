@@ -63,8 +63,9 @@ export function createApp() {
           "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
           "font-src 'self' data: https://fonts.gstatic.com",
           "script-src 'self'",
-          "connect-src 'self'",
-          "frame-src 'self'",
+          // The support chat is a hosted Botpress page; nothing else may be framed.
+          "frame-src 'self' https://*.botpress.cloud https://*.bpcontent.cloud",
+          "connect-src 'self' https://*.botpress.cloud",
           "base-uri 'self'",
           "form-action 'self'",
         ].join('; '),

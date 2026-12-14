@@ -10,7 +10,7 @@ export async function register(page: Page, email: string, name = 'E2E Tester') {
   await page.goto('/register');
   await page.getByLabel('Full name').fill(name);
   await page.getByLabel('Work email').fill(email);
-  await page.getByLabel('Password', { exact: false }).first().fill(PASSWORD);
+  await page.locator('#password').fill(PASSWORD);
   await page.getByRole('button', { name: 'Create account' }).click();
   await page.waitForURL(/\/dashboard/, { timeout: 30_000 });
 }

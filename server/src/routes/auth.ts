@@ -252,7 +252,10 @@ authRouter.post(
       await prisma.passwordReset.create({
         data: { userId: user.id, tokenHash: sha256(token), expiresAt: new Date(Date.now() + 60 * 60 * 1000) },
       });
-      const link = `${env.appUrl.replace(/\/$/, '')}/reset-password?token=${token}`;
+      const origin = typeof req.headers.origin === 'string' && /^https?:\/\//.test(req.headers.origin)
+        ? req.headers.origin
+        : env.appUrl;
+      const link = `${origin.replace(/\/$/, '')}/reset-password?token=${token}`;
       const mail = await sendMail({
         to: user.email,
         subject: 'Reset your ResumeCraft password',

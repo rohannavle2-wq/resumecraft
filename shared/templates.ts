@@ -151,9 +151,8 @@ function renderSkills(c: ResumeContent, tpl: TemplateDef): string {
         const cells = g.items.map((s) => `<span class="sk-cell">${esc(s.name)}</span>`).join('');
         return `<div class="sk-group">${label}<div class="sk-grid">${cells}</div></div>`;
       }
-      const inline = g.items
-        .map((s) => esc(s.name) + (s.level ? `<span class="lvl">${'•'.repeat(s.level)}</span>` : ''))
-        .join('<span class="sep">, </span>');
+      // Inline lists stay plain: proficiency dots read as noise at body size.
+      const inline = g.items.map((s) => esc(s.name)).join('<span class="sep">, </span>');
       return `<div class="sk-group inline-group">${label}<span class="sk-inline">${inline}</span></div>`;
     })
     .join('');
