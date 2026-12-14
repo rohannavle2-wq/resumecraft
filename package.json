@@ -1,0 +1,29 @@
+{
+  "name": "resumecraft",
+  "private": true,
+  "version": "1.0.0",
+  "description": "ResumeCraft — Smart Resume Builder. React + TypeScript + Vite + Tailwind frontend, Node + Express + TypeScript API, Prisma.",
+  "workspaces": [
+    "client",
+    "server"
+  ],
+  "scripts": {
+    "dev": "concurrently -n api,web -c blue,magenta \"npm:dev:api\" \"npm:dev:web\"",
+    "dev:api": "npm --workspace server run dev",
+    "dev:web": "npm --workspace client run dev",
+    "build": "npm --workspace client run build",
+    "start": "npm --workspace server run start",
+    "typecheck": "npm --workspace server run typecheck && npm --workspace client run typecheck",
+    "db:push": "npm --workspace server run db:push",
+    "db:seed": "npm --workspace server run db:seed",
+    "test": "npm --workspace server run test",
+    "test:e2e": "playwright test --config e2e/playwright.config.ts"
+  },
+  "devDependencies": {
+    "@fontsource/inter": "^5.3.2",
+    "@fontsource/source-serif-4": "^5.3.2",
+    "@playwright/test": "^1.66.0",
+    "concurrently": "^9.2.1"
+  },
+  "type": "module"
+}

@@ -1,0 +1,15 @@
+import puppeteer from 'puppeteer-core';
+const BASE = 'http://127.0.0.1:4000';
+const browser = await puppeteer.launch({ executablePath: '/usr/bin/google-chrome', headless: true, args: ['--no-sandbox', '--disable-dev-shm-usage'] });
+const page = await browser.newPage();
+await page.setViewport({ width: 1280, height: 860 });
+await page.goto(BASE, { waitUntil: 'networkidle2' });
+await new Promise((r) => setTimeout(r, 1400));
+await page.screenshot({ path: '/tmp/shots/landing.png' });
+const p2 = await browser.newPage();
+await p2.setViewport({ width: 390, height: 844 });
+await p2.goto(BASE, { waitUntil: 'networkidle2' });
+await new Promise((r) => setTimeout(r, 1200));
+await p2.screenshot({ path: '/tmp/shots/landing-mobile.png' });
+await browser.close();
+console.log('done');

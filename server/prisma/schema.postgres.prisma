@@ -1,0 +1,145 @@
+// ResumeCraft — PostgreSQL schema. Identical models to schema.prisma (SQLite).
+// Use it with: cp prisma/schema.postgres.prisma prisma/schema.prisma && npx prisma db push
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id               String    @id @default(cuid())
+  email            String    @unique
+  passwordHash     String?
+  name             String
+  provider         String    @default("local")
+  googleId         String?   @unique
+  role             String    @default("user")
+  plan             String    @default("free")
+  planUpdatedAt    DateTime?
+  stripeCustomerId String?
+  avatarUrl        String?
+  phoneEnc         String?
+  headline         String?
+  location         String?
+  website          String?
+  linkedin         String?
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+
+  resumes  Resume[]
+  sessions Session[]
+  resets   PasswordReset[]
+  audits   AuditLog[]
+  aiCalls  AiCall[]
+  messages ContactMessage[]
+  events   BillingEvent[]
+}
+
+model Session {
+  id        String    @id @default(cuid())
+  userId    String
+  tokenHash String    @unique
+  userAgent String?
+  ip        String?
+  expiresAt DateTime
+  revokedAt DateTime?
+  createdAt DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model PasswordReset {
+  id        String    @id @default(cuid())
+  userId    String
+  tokenHash String    @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model Resume {
+  id         String   @id @default(cuid())
+  userId     String
+  title      String
+  templateId String   @default("modern")
+  contentEnc String
+  themeEnc   String
+  completion Int      @default(0)
+  exports    Int      @default(0)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  userId    String?
+  action    String
+  entity    String?
+  entityId  String?
+  meta      String?
+  ip        String?
+  userAgent String?
+  createdAt DateTime @default(now())
+
+  user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([userId])
+  @@index([action])
+}
+
+model AiCall {
+  id        String   @id @default(cuid())
+  userId    String
+  feature   String
+  model     String?
+  ok        Boolean  @default(true)
+  errorCode String?
+  tokensIn  Int      @default(0)
+  tokensOut Int      @default(0)
+  latencyMs Int      @default(0)
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+}
+
+model ContactMessage {
+  id        String   @id @default(cuid())
+  userId    String?
+  name      String
+  email     String
+  subject   String
+  message   String
+  ip        String?
+  createdAt DateTime @default(now())
+
+  user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+}
+
+model BillingEvent {
+  id        String   @id @default(cuid())
+  userId    String?
+  kind      String
+  plan      String?
+  amount    Int?
+  reference String?
+  raw       String?
+  createdAt DateTime @default(now())
+
+  user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+}
